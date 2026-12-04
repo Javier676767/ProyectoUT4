@@ -19,9 +19,15 @@ public class Main {
         padel2.mostrarInformacion();
         tenis.mostrarInformacion();
         
-        //Precio negativo.
-        padel.setPrecioHora(-15);
-        System.out.println("Precio tras poner negativo: " + padel.getPrecioHora());
+        //Comprobar independencia.
+        padel2.setNombre("Pista 2");
+        padel2.setPrecioHora(15.0);
+        padel2.setDisponible(false);
+        
+        System.out.println("Después de cambiar padel2: ");
+        padel1.mostrarInformacion();
+        padel2.mostrarInformacion();
+        
         System.out.println("Instalaciones creadas: " + Instalacion.getNumeroInstalaciones());
     }
 
