@@ -5,12 +5,35 @@ public class Instalacion {
     public static final double IVA = 0.21;
     public static int numeroInstalaciones = 0;
     
-    public String nombre;
-    public String tipo;
-    public double precioHora;
-    public boolean disponible;
+    private String nombre;
+    private String tipo;
+    private double precioHora;
+    private boolean disponible;
     
-    public Instalacion(){
+    //Fase 4. Constructor con nombre, tipo y precio hora.
+    public Instalacion(String nombre, String tipo, double precioHora){
+        this.nombre = nombre;
+        this.tipo = tipo;
+        setPrecioHora(precioHora);
+        this.disponible = true;
+        numeroInstalaciones++;
+    }
+    
+    //Constructor que reciba todos los atributos.
+    public Instalacion(String nombre, String tipo, double precioHora, boolean disponible){
+        this.nombre = nombre;
+        this.tipo = tipo;
+        setPrecioHora(precioHora);
+        this.disponible = disponible;
+        numeroInstalaciones++;        
+    }
+    
+    //Constructor de copia.
+    public Instalacion(Instalacion otra){
+        this.nombre = otra.nombre;
+        this.tipo = otra.tipo;
+        this.precioHora = otra.precioHora;
+        this.disponible = otra.disponible;
         numeroInstalaciones++;
     }
     
