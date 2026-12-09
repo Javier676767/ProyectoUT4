@@ -83,6 +83,7 @@ public class Instalacion {
         System.out.println("Disponibilidad: " + disponible);
     }
     
+    //Fase 5.
     public double calcularPrecio(int horas){
         double precio = precioHora * horas;
         return precio = precio * IVA;
