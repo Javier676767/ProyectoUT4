@@ -1,5 +1,8 @@
 package trabajoinstalación;
 
+import java.time.LocalDate;
+import java.time.LocalTime;
+
 public class Main {
 
     public static void main(String[] args) {
@@ -13,22 +16,13 @@ public class Main {
         //Tercera instalación (copia).
         Instalacion padel2 = new Instalacion(padel1);
 
-        //Mostramos resultados.
-        System.out.println("Datos Iniciales:");
-        padel1.mostrarInformacion();
-        padel2.mostrarInformacion();
-        tenis.mostrarInformacion();
+        //Reservas para probar.
+        Reserva reserva1 = new Reserva("R001", "Roberto Villafranca", tenis, LocalDate.of(2026, 9, 12), LocalTime.of(17, 0), 2);
+        Reserva reserva2 = new Reserva("R002", "Javier Villarejo", padel1, LocalDate.of(2026, 10, 12), LocalTime.of(16, 0), 3);
         
-        //Comprobar independencia.
-        padel2.setNombre("Pista 2");
-        padel2.setPrecioHora(15.0);
-        padel2.setDisponible(false);
-        
-        System.out.println("Después de cambiar padel2: ");
-        padel1.mostrarInformacion();
-        padel2.mostrarInformacion();
-        
-        System.out.println("Instalaciones creadas: " + Instalacion.getNumeroInstalaciones());
+        //Mostramos los datos de las reservas para probar.
+        reserva1.mostrarInformacion();
+        reserva2.mostrarInformacion();
     }
 
 }
