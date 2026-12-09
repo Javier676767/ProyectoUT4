@@ -2,6 +2,7 @@ package trabajoinstalación;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 
 public class Reserva {
     //Creamos todos los atributos.
@@ -89,5 +90,29 @@ public class Reserva {
         System.out.println("Hora fin: " + getHoraFin());
         System.out.println("Duración: " + duracion + "h");
         System.out.println("Precio total: " + calcularPrecio() + "€");
+    }
+    
+    //Método para comprobar el cliente.
+    public boolean buscarCliente(String texto){
+        return nombreCliente.toLowerCase().contains(texto.toLowerCase());
+    }
+    
+    //Devolver el nombre del cliente en mayúsculas.
+    public String getNombreClienteMayusculas(){
+        return nombreCliente.toUpperCase();
+    }
+    
+    //Construimos la descripción.
+    public String generarDescripcion(){
+        DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        
+        StringBuilder descripcion = new StringBuilder();
+        descripcion.append("RESERVA").append(codigo).append("\n");
+        descripcion.append("Cliente: ").append(nombreCliente).append("\n");
+        descripcion.append("Instalación").append(instalacion.getNombre()).append("(").append(instalacion.getTipo()).append(")\n");
+        descripcion.append("Fecha: ").append(fecha.format(formato)).append("\n");
+        descripcion.append("Horario: ").append(horaInicio).append(" - ").append(getHoraFin()).append("\n");
+        descripcion.append("Precio: ").append(String.format("%,2f", calcularPrecio())).append("€");
+        return descripcion.toString();
     }
 }
