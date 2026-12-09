@@ -20,9 +20,12 @@ public class Main {
         Reserva reserva1 = new Reserva("R001", "Roberto Villafranca", tenis, LocalDate.of(2026, 9, 12), LocalTime.of(17, 0), 2);
         Reserva reserva2 = new Reserva("R002", "Javier Villarejo", padel1, LocalDate.of(2026, 10, 12), LocalTime.of(16, 0), 3);
         
-        //Mostramos los datos de las reservas para probar.
-        reserva1.mostrarInformacion();
-        reserva2.mostrarInformacion();
+        //Mostramos la descripción de las reservas.
+        System.out.println(reserva1.generarDescripcion());
+        System.out.println("----------------------------------\n");
+        System.out.println(reserva2.generarDescripcion());
+        System.out.println("----------------------------------\n");
+
     }
 
 }
